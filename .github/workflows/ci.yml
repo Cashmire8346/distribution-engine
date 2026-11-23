@@ -21,7 +21,7 @@ jobs:
         run: npm ci
 
       - name: Type check
-        run: node --check src/index.js && node --check src/approvals/index.js && node --check src/ern/deliver.js && node --check src/config.js
+        run: node --check src/index.js && node --check src/approvals/index.js && node --check src/ern/deliver.js && node --check src/config.js && node --check src/ern/release.js && node --check src/ern/schema.js && node --check src/audio/index.js && node --check src/batch/index.js && node --check src/batch/sftp.js
 
       - name: Test
         run: npm test -- --test-reporter=spec

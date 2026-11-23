@@ -21,6 +21,23 @@ export { generateErn, validateErnXml } from './ern/index.js'
 export { FileApprovalStore, ApprovalGate } from './approvals/index.js'
 export { deliverErn } from './ern/deliver.js'
 
+// DDEX ERN 4.3 builder, schema gate, audio rules and batch delivery.
+export {
+  buildNewReleaseMessage,
+  buildUpdateMessage,
+  buildTakedownMessage,
+  buildPurgeReleaseMessage,
+  checkReleaseModel,
+  toIsoDuration,
+  ErnBuildError,
+  RELEASE_TYPES,
+  CREDIT_ROLE_MAP
+} from './ern/release.js'
+export { validateErnAgainstXsd, ERN43_SCHEMA_DIR } from './ern/schema.js'
+export { inspectAudioFile, checkAudioForDelivery, hashFile, AudioInspectionError, AUDIO_RULES } from './audio/index.js'
+export { prepareRelease, writeBatch, makeBatchId, DeliveryBlockedError, MESSAGE_KINDS, COVER_RULES } from './batch/index.js'
+export { uploadBatch, uploadPlan, sftpConfigFromEnv, SftpConfigError } from './batch/sftp.js'
+
 export {
   Roster,
   RosterError,
