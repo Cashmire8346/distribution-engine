@@ -26,6 +26,9 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Build dashboard
+        run: npm run build
+
       - name: Package Windows installer
         run: npx electron-builder --win nsis --publish never
         env:
@@ -36,5 +39,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dmf-distribution-engine-windows
-          path: dist/*.exe
+          path: release/*.exe
           if-no-files-found: error
