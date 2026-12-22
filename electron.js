@@ -44,8 +44,9 @@ async function startServer() {
     return
   }
 
-  serverProcess = spawn(process.execPath, ['server.js'], {
-    cwd: __dirname,
+  serverProcess = spawn(process.execPath, [path.join(__dirname, 'server.js')], {
+    // Packaged, __dirname is inside app.asar, which is a file and can't be a working directory.
+    cwd: app.isPackaged ? process.resourcesPath : __dirname,
     stdio: 'inherit',
     env: {
       ...process.env,
@@ -61,6 +62,17 @@ async function startServer() {
       console.error(`Server exited with code ${code}`)
     }
   })
+}
+
+// The server takes a moment to start; loading the page before it answers leaves a blank window.
+async function waitForServer(timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    if (await isServerAvailable()) return true
+    await new Promise((resolve) => setTimeout(resolve, 200))
+  }
+  console.error(`Server did not answer at ${appUrl} within ${timeoutMs / 1000}s`)
+  return false
 }
 
 const createWindow = () => {
@@ -81,6 +93,7 @@ const createWindow = () => {
 
 app.whenReady().then(async () => {
   await startServer()
+  await waitForServer()
   createWindow()
 
   app.on('activate', () => {
