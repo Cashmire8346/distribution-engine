@@ -25,3 +25,9 @@ jobs:
 
       - name: Test
         run: npm test -- --test-reporter=spec
+
+      - name: Build web dashboard
+        run: npm run build
+
+      - name: Dependency security
+        run: npm audit --audit-level=high

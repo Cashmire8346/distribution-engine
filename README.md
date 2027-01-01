@@ -2,7 +2,7 @@
 
 This is the first sequential layer of direct distribution: validate DMF-owned identifiers, generate an ERN 4.3-shaped XML package, and enforce a fail-closed approval gate before delivery is allowed.
 
-## Production-ready pipeline
+## Development pipeline
 
 The project now includes the same production guard rails you want across the rest of DMF:
 
@@ -15,10 +15,12 @@ The project now includes the same production guard rails you want across the res
 ## Run
 
 ```bash
-npm install
+npm ci
 npm test
-npm start        # server on http://localhost:3000
-npm run electron # desktop app
+npm run build
+npm start        # local prototype API at http://127.0.0.1:3000
+# In a separate terminal, optional local API smoke test:
+npm run smoke
 ```
 
 ## Approval gate behavior
@@ -36,6 +38,9 @@ The gate intentionally fails closed for:
 This gate is the single delivery boundary future sandbox or agent code must pass through.
 
 ## Important limits
+
+- This main-branch version has no production authentication. The React dashboard fails closed instead of accepting demo credentials or showing fabricated metrics; the public deployment must wait for the real authentication integration. The prototype HTTP API and Vite servers bind to loopback only.
+- The historical Windows installer template requires a separately verified desktop packaging configuration; no desktop release is claimed by this fix.
 
 - The ERN output is structurally validated by the local checks; it has not been validated against the official DDEX XSD.
 - No identifier, artist, owner, or DSP party value is bundled. Delivery fails when any required real value is missing.

@@ -90,29 +90,13 @@ const dashboardWidgets = [
   { label: 'Open invoicing', value: '18', tone: 'purple' },
 ];
 
-function ProtectedRoute({ children }: { children: JSX.Element }) {
-  const isAuthenticated = localStorage.getItem('dmf-auth') === 'true';
-  return isAuthenticated ? children : <Navigate to="/login" replace />;
+// This legacy dashboard has no authenticated backend on main yet. Never treat
+// local storage, a nonempty password, or sample data as production access.
+function ProtectedRoute(_props: { children: JSX.Element }) {
+  return <Navigate to="/login" replace />;
 }
 
 function LoginScreen() {
-  const navigate = useNavigate();
-  const [email, setEmail] = useState('admin@dariyah.io');
-  const [password, setPassword] = useState('da-riyah');
-  const [error, setError] = useState('');
-
-  const handleSubmit = (event: React.FormEvent) => {
-    event.preventDefault();
-
-    if (!email || !password) {
-      setError('Enter both email and password to continue.');
-      return;
-    }
-
-    localStorage.setItem('dmf-auth', 'true');
-    navigate('/dashboard');
-  };
-
   return (
     <div className="login-shell">
       <div className="login-card">
@@ -123,28 +107,10 @@ function LoginScreen() {
             <div className="brand-sub">Distribution engine</div>
           </div>
         </div>
-
         <div className="login-header">
-          <div className="eyebrow">Secure access</div>
-          <h2>Welcome back</h2>
+          <h2>Secure sign-in unavailable</h2>
         </div>
-
-        <form onSubmit={handleSubmit} className="login-form">
-          <label>
-            Email
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          </label>
-          <label>
-            Password
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
-          </label>
-
-          {error ? <div className="error-box">{error}</div> : null}
-
-          <button type="submit" className="primary-button">Sign in</button>
-        </form>
-
-        <div className="login-footnote">Demo credentials: admin@dariyah.io / da-riyah</div>
+        <p className="error-box">This development build is not connected to verified authentication. Access to the dashboard is disabled until the real sign-in integration is qualified.</p>
       </div>
     </div>
   );

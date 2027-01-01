@@ -2,7 +2,7 @@
 //   node scripts/smoke.mjs
 // Exits non-zero on the first failure.
 
-const base = process.env.BASE_URL || 'http://localhost:3000'
+const base = process.env.BASE_URL || 'http://127.0.0.1:3000'
 
 let failures = 0
 
