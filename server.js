@@ -278,7 +278,8 @@ const server = http.createServer((req, res) => {
     })
 })
 
-server.listen(port, () => {
+// The legacy local API has no production authentication. Never bind it publicly.
+server.listen(port, '127.0.0.1', () => {
   console.log(`DMF roster dashboard listening on http://localhost:${port}`)
   console.log(`Roster: ${roster.list().length} artists | unlinked Spotify: ${roster.unlinked().join(', ') || 'none'}`)
 })
